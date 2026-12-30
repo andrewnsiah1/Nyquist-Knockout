@@ -2,6 +2,28 @@
 
 A 2D fighting game for the TI MSPM0G3507 LaunchPad, written in C for ECE319K Lab 9. You move around an ST7735R color LCD with two slide potentiometers and punch your way through three opponents: Chin, Yerraballi and Valvano.
 
+## Setup
+
+You need two files:
+
+- `Nyquist_Knockout.zip`, the game project (unzips to `ECE319K_Lab9/`)
+- `inc.zip`, the course drivers (unzips to `inc/`)
+
+You also need [Code Composer Studio](https://www.ti.com/tool/CCSTUDIO) and the TI MSPM0 SDK. The project was last built with SDK 2.09 and the TI Arm Clang 4.0 compiler.
+
+1. Unzip both files into the same folder. The two folders must sit side by side and keep these names:
+
+```
+NyquistKnockout/
+├── ECE319K_Lab9/
+└── inc/
+```
+
+2. In Code Composer Studio, import `ECE319K_Lab9` as an existing CCS project.
+3. Run **Clean**, then **Build**.
+4. Wire the hardware as shown below.
+5. Connect the LaunchPad by USB and start **Debug** to flash it, then run the program.
+
 ## How to play
 
 1. On the start screen, choose a language: right button for English, left button for Spanish. This sets the win and lose messages.
@@ -37,32 +59,28 @@ You fight the opponents in order. Beat all three to win. You lose if your health
 
 ## Project layout
 
-| File | Purpose |
+| Path (in `ECE319K_Lab9/`) | Purpose |
 |---|---|
 | `Lab9Main.c` | Game loop, movement, combat and screens |
 | `Switch.c`, `LED.c` | Button and LED drivers |
 | `Sound.c` | Sound playback |
 | `SmallFont.c` | Small number font |
-| `images.h` | Sprite bitmaps |
+| `images/` | Sprite bitmaps (`images.h`) and source art |
 | `sounds/` | Audio files, converted arrays and the conversion script |
+| `ticlang/` | Startup code |
+| `targetConfigs/` | Debug probe settings |
 
-## Building
+The `inc/` folder supplies the LCD, SPI, ADC, DAC, clock and timer drivers.
 
-Some files needed to build are not in this repository:
+## Troubleshooting
 
-- The course `inc` folder, placed next to this project: `ADC1`, `Arabic`, `Clock`, `DAC5`, `LaunchPad`, `SPI`, `ST7735`, `TExaS` and `Timer` (`.c` and `.h` files). `ADC1.c` must define `ADCinit`, `ADCin`, `ADC0init` and `ADC0in`.
-- `ticlang/startup_mspm0g3507_ticlang.c`
-- The Code Composer Studio project files (`.project`, `.cproject`, `.ccsproject`)
-
-You also need the TI MSPM0 SDK. Then:
-
-1. Create an `images` folder and move `images.h` into it, since `Lab9Main.c` includes `images/images.h`.
-2. Import or recreate the project in Code Composer Studio.
-3. Build and flash it to the LaunchPad.
+- **Missing files in `inc/`:** check that `inc` is beside `ECE319K_Lab9`, not inside it or in a second nested `inc` folder.
+- **SDK not found:** install the MSPM0 SDK and select it in the project properties.
+- **Undefined `Sound_Shoot`:** add `void Sound_Shoot(void){}` to `Sound.c`.
 
 ## Known issues
 
-- The LEDs share PB1 and PB2 with the DAC, which may distort sound.
+- Sound may be distorted. `DAC5.c` does not configure or clear PB1 and PB2 as DAC pins (the LEDs use them), and its mask includes PB18, the horizontal slide pot pin.
 - After a loss, the grunt sound restarts continuously until the board is reset.
 
 ## Credits

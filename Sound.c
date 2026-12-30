@@ -104,24 +104,3 @@ void Sound_PlayerPunch(void) {
   Sound_Start(PlayerPunch, 13552);
   
 }
-void Sound_Explosion(void){
-// write this
-
-}
-
-void Sound_Fastinvader1(void){
-
-}
-void Sound_Fastinvader2(void){
-
-}
-void Sound_Fastinvader3(void){
-
-}
-void Sound_Fastinvader4(void){
-
-}
-void Sound_Highpitch(void){
-
-}
-

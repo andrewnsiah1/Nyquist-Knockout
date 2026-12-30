@@ -1,0 +1,1068 @@
+******************************************************************************
+            TI ARM Clang Linker PC v4.0.4                      
+******************************************************************************
+>> Linked Tue Apr 21 12:07:37 2026
+
+OUTPUT FILE NAME:   <ECE319K_Lab9.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 0001e695
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00020000  0001eb20  000014e0  R  X
+  SRAM                  20200000   00008000  00000ae4  0000751c  RW X
+  BCR_CONFIG            41c00000   00000080  00000000  00000080  R   
+  BSL_CONFIG            41c00100   00000080  00000000  00000080  R   
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    0001b408   0001b408    r--
+  00000000    00000000    000000c0   000000c0    r-- .intvecs
+  000000c0    000000c0    0001b348   0001b348    r-- .rodata
+0001b410    0001b410    00003718   00003718    r-x
+  0001b410    0001b410    00003580   00003580    r-x .text
+  0001e990    0001e990    00000198   00000198    r-- .cinit
+20200000    20200000    000008e8   00000000    rw-
+  20200000    20200000    0000043d   00000000    rw- .data
+  20200440    20200440    000002a7   00000000    rw- .bss
+  202006e8    202006e8    00000200   00000000    rw- .sysmem
+20207e00    20207e00    00000200   00000000    rw-
+  20207e00    20207e00    00000200   00000000    rw- .stack
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    000000c0     
+                  00000000    000000c0     startup_mspm0g3507_ticlang.o (.intvecs)
+
+.text      0    0001b410    00003580     
+                  0001b410    00000458     Lab9Main.o (.text.enemyMove)
+                  0001b868    00000210     ST7735.o (.text.ST7735_DrawBitmap)
+                  0001ba78    00000200     Lab9Main.o (.text.TIMG12_IRQHandler)
+                  0001bc78    000001c0     Lab9Main.o (.text.overlap)
+                  0001be38    000001b4     Clock.o (.text.Clock_Init80MHz)
+                  0001bfec    000001b4     Lab9Main.o (.text.Move)
+                  0001c1a0    000001a8     ST7735.o (.text.ST7735_DrawChar)
+                  0001c348    00000174     ST7735.o (.text.ST7735_DrawBitmapTransparent)
+                  0001c4bc    0000015c     Lab9Main.o (.text.main)
+                  0001c618    00000154     libc.a : fopen.c.obj (.text._openfile)
+                  0001c76c    00000124     Lab9Main.o (.text.playerPunch)
+                  0001c890    00000118     ST7735.o (.text.ST7735_FillRect)
+                  0001c9a8    00000114     Lab9Main.o (.text.EnemyInit)
+                  0001cabc    00000114     libc.a : memory.c.obj (.text.aligned_alloc)
+                  0001cbd0    000000f8     SPI.o (.text.SPI_Init)
+                  0001ccc8    000000f0     Lab9Main.o (.text.DrawEnemy)
+                  0001cdb8    000000ec     libsysbm.a : add_device.c.obj (.text.add_device)
+                  0001cea4    000000e8     libc.a : memory.c.obj (.text.free)
+                  0001cf8c    000000e0            : setvbuf.c.obj (.text.setvbuf)
+                  0001d06c    000000d0     ST7735.o (.text.ST7735_OutChar)
+                  0001d13c    000000bc     Lab9Main.o (.text.Draw)
+                  0001d1f8    000000a2     ST7735.o (.text.commandList)
+                  0001d29a    00000002     libclang_rt.builtins.a : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  0001d29c    000000a0     libsysbm.a : open.c.obj (.text.open)
+                  0001d33c    0000009c     ST7735.o (.text.ST7735_InitPrintf)
+                  0001d3d8    00000098     ST7735.o (.text.ST7735_InitR)
+                  0001d470    00000094     Timer.o (.text.TimerG12_IntArm)
+                  0001d504    00000088     Lab9Main.o (.text.DrawHealth)
+                  0001d58c    00000088     ST7735.o (.text.setAddrWindow)
+                  0001d614    0000000c     Clock.o (.text.Clock_Freq)
+                  0001d620    00000088     libc.a : strcmp-armv6m.S.obj (.text:strcmp)
+                  0001d6a8    00000084     ST7735.o (.text.ST7735_DrawString)
+                  0001d72c    00000084     ST7735.o (.text.ST7735_OutUDec)
+                  0001d7b0    0000007c     LaunchPad.o (.text.LaunchPad_Init)
+                  0001d82c    0000007c     libc.a : fclose.c.obj (.text.__TI_closefile)
+                  0001d8a8    0000007c            : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  0001d924    00000078     ADC1.o (.text.ADC0init)
+                  0001d99c    00000078     ADC1.o (.text.ADCinit)
+                  0001da14    00000070     ST7735.o (.text.ST7735_DrawPixel)
+                  0001da84    0000006c     Lab9Main.o (.text.Collision)
+                  0001daf0    0000006c     libsysbm.a : hostlseek.c.obj (.text.HOSTlseek)
+                  0001db5c    0000006c                : hostrename.c.obj (.text.HOSTrename)
+                  0001dbc8    0000006c     libc.a : getdevice.c.obj (.text.getdevice)
+                  0001dc34    00000064     Lab9Main.o (.text.SpriteInit)
+                  0001dc98    00000064     libc.a : memory.c.obj (.text.split)
+                  0001dcfc    00000060     libsysbm.a : hostopen.c.obj (.text.HOSTopen)
+                  0001dd5c    00000058                : hostread.c.obj (.text.HOSTread)
+                  0001ddb4    00000058                : hostwrite.c.obj (.text.HOSTwrite)
+                  0001de0c    00000054     ST7735.o (.text.fillmessage)
+                  0001de60    00000052     libc.a : fflush.c.obj (.text.__TI_doflush)
+                  0001deb2    00000002            : _lock.c.obj (.text._nop)
+                  0001deb4    00000050     libsysbm.a : close.c.obj (.text.close)
+                  0001df04    0000004c     Lab9Main.o (.text.DrawStartScreen)
+                  0001df50    0000004c     Sound.o (.text.SysTick_IntArm)
+                  0001df9c    00000048     libsysbm.a : hostclose.c.obj (.text.HOSTclose)
+                  0001dfe4    00000048                : hostunlink.c.obj (.text.HOSTunlink)
+                  0001e02c    00000048     SPI.o (.text.SPI_OutCommand)
+                  0001e074    00000044     ADC1.o (.text.ADC0in)
+                  0001e0b8    00000044     ADC1.o (.text.ADCin)
+                  0001e0fc    00000044     Sound.o (.text.SysTick_Handler)
+                  0001e140    00000040     SPI.o (.text.SPI_Reset)
+                  0001e180    00000040     TExaS.o (.text.TIMG7_IRQHandler)
+                  0001e1c0    00000040     Lab9Main.o (.text.WaitForLanguageChoice)
+                  0001e200    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text.__aeabi_uidivmod)
+                  0001e240    00000040     libc.a : fopen.c.obj (.text._search_fp)
+                  0001e280    0000003c            : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  0001e2bc    00000038     LaunchPad.o (.text.ActivatePortA_B)
+                  0001e2f4    00000038     DAC5.o (.text.DAC5_Init)
+                  0001e32c    00000038     SPI.o (.text.SPI_OutData)
+                  0001e364    00000034     Clock.o (.text.Clock_Delay1ms)
+                  0001e398    00000034     ST7735.o (.text.ST7735_SetCursor)
+                  0001e3cc    00000034     ST7735.o (.text.ST7735_write)
+                  0001e400    00000034     libc.a : fopen.c.obj (.text.__TI_cleanup)
+                  0001e434    00000034     libsysbm.a : trgmsg.c.obj (.text.__TI_readmsg)
+                  0001e468    00000034                : trgmsg.c.obj (.text.__TI_writemsg)
+                  0001e49c    00000034     libc.a : exit.c.obj (.text.exit)
+                  0001e4d0    00000034            : getdevice.c.obj (.text.finddevice)
+                  0001e504    00000034            : fopen.c.obj (.text.freopen)
+                  0001e538    00000030     ST7735.o (.text.commonInit)
+                  0001e568    00000030     libc.a : fopen.c.obj (.text.fopen)
+                  0001e598    0000002c     LED.o (.text.LED_Init)
+                  0001e5c4    0000002c     ST7735.o (.text.ST7735_FillScreen)
+                  0001e5f0    0000002c     libsysbm.a : unlink.c.obj (.text.unlink)
+                  0001e61c    00000028     Sound.o (.text.Sound_Start)
+                  0001e644    00000028     libc.a : memory.c.obj (.text.free_list_insert)
+                  0001e66c    00000028     libsysbm.a : write.c.obj (.text.write)
+                  0001e694    00000028     libc.a : boot_cortex_m.c.obj (.text:_c_int00_noargs)
+                  0001e6bc    00000026     ST7735.o (.text.ST7735_OutString)
+                  0001e6e2    00000002     --HOLE-- [fill = 0]
+                  0001e6e4    00000024     Switch.o (.text.Switch_Init)
+                  0001e708    00000020     DAC5.o (.text.DAC5_Out)
+                  0001e728    00000020     Lab9Main.o (.text.Random32)
+                  0001e748    00000020     Switch.o (.text.Switch_In)
+                  0001e768    0000001e     ST7735.o (.text.pushColor)
+                  0001e786    00000002     --HOLE-- [fill = 0]
+                  0001e788    0000001c     startup_mspm0g3507_ticlang.o (.text.Default_Handler)
+                  0001e7a4    0000001c     startup_mspm0g3507_ticlang.o (.text.HardFault_Handler)
+                  0001e7c0    0000001c     libc.a : memory.c.obj (.text.free_list_remove)
+                  0001e7dc    00000018     Lab9Main.o (.text.Random)
+                  0001e7f4    00000016     ST7735.o (.text.ST7735_open)
+                  0001e80a    00000016     ST7735.o (.text.ST7735_read)
+                  0001e820    00000016     libc.a : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  0001e836    00000002     --HOLE-- [fill = 0]
+                  0001e838    00000014     LED.o (.text.LED_Off)
+                  0001e84c    00000014     LED.o (.text.LED_On)
+                  0001e860    00000014     Sound.o (.text.Sound_Init)
+                  0001e874    00000014     Sound.o (.text.Sound_PlayerGrunt)
+                  0001e888    00000014     Sound.o (.text.Sound_PlayerPunch)
+                  0001e89c    00000012     libc.a : memcpy16.S.obj (.text:TI_memcpy_small)
+                  0001e8ae    00000012            : copy_decompress_none.c.obj (.text:decompress:none)
+                  0001e8c0    00000010     Clock.o (.text.Clock_Delay)
+                  0001e8d0    00000010     LaunchPad.o (.text.Delay)
+                  0001e8e0    0000000e     libc.a : memory.c.obj (.text.OUTLINED_FUNCTION_0)
+                  0001e8ee    0000000e     ST7735.o (.text.ST7735_lseek)
+                  0001e8fc    0000000e     libsysbm.a : hostrename.c.obj (.text.strcpy)
+                  0001e90a    0000000e                : hostrename.c.obj (.text.strlen)
+                  0001e918    0000000e     libc.a : memset16.S.obj (.text:TI_memset_small)
+                  0001e926    0000000c     ST7735.o (.text.ST7735_rename)
+                  0001e932    00000002     --HOLE-- [fill = 0]
+                  0001e934    0000000c     libclang_rt.builtins.a : aeabi_memset.S.obj (.text.__aeabi_memclr)
+                  0001e940    0000000c     libc.a : memory.c.obj (.text.malloc)
+                  0001e94c    0000000a     Lab9Main.o (.text.PLL_Init)
+                  0001e956    0000000a     ST7735.o (.text.ST7735_close)
+                  0001e960    0000000a     ST7735.o (.text.ST7735_unlink)
+                  0001e96a    00000002     --HOLE-- [fill = 0]
+                  0001e96c    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text.__aeabi_memcpy)
+                  0001e974    00000008     libsysbm.a : remove.c.obj (.text.remove)
+                  0001e97c    00000006     libc.a : exit.c.obj (.text:abort)
+                  0001e982    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  0001e986    00000004     startup_mspm0g3507_ticlang.o (.text.Reset_Handler)
+                  0001e98a    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  0001e98e    00000002     --HOLE-- [fill = 0]
+
+.cinit     0    0001e990    00000198     
+                  0001e990    00000172     (.cinit..data.load) [load image, compression = lzss]
+                  0001eb02    00000002     --HOLE-- [fill = 0]
+                  0001eb04    0000000c     (__TI_handler_table)
+                  0001eb10    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  0001eb18    00000010     (__TI_cinit_table)
+
+.rodata    0    000000c0    0001b348     
+                  000000c0    000034f0     Sound.o (.rodata.PlayerPunch)
+                  000035b0    00001000     Sound.o (.rodata.PlayerGrunt)
+                  000045b0    00000800     Lab9Main.o (.rodata.Black)
+                  00004db0    00000800     Lab9Main.o (.rodata.Chin_HandsUp)
+                  000055b0    00000800     Lab9Main.o (.rodata.Chin_Idle)
+                  00005db0    00000800     Lab9Main.o (.rodata.Chin_IdleL)
+                  000065b0    00000800     Lab9Main.o (.rodata.Chin_Kick)
+                  00006db0    00000800     Lab9Main.o (.rodata.Chin_Punch)
+                  000075b0    00000800     Lab9Main.o (.rodata.Chin_Walk1)
+                  00007db0    00000800     Lab9Main.o (.rodata.Chin_Walk1L)
+                  000085b0    00000800     Lab9Main.o (.rodata.Chin_Walk2)
+                  00008db0    00000800     Lab9Main.o (.rodata.Chin_Walk2L)
+                  000095b0    00000800     Lab9Main.o (.rodata.Chin_Walk3)
+                  00009db0    00000800     Lab9Main.o (.rodata.Chin_Walk3L)
+                  0000a5b0    00000800     Lab9Main.o (.rodata.Frame1WalkL_Template)
+                  0000adb0    00000800     Lab9Main.o (.rodata.Frame1Walk_Template)
+                  0000b5b0    00000800     Lab9Main.o (.rodata.Frame2WalkL_Template)
+                  0000bdb0    00000800     Lab9Main.o (.rodata.Frame2Walk_Template)
+                  0000c5b0    00000800     Lab9Main.o (.rodata.Frame3WalkL_Template)
+                  0000cdb0    00000800     Lab9Main.o (.rodata.Frame3Walk_Template)
+                  0000d5b0    00000800     Lab9Main.o (.rodata.HandsUp_Template)
+                  0000ddb0    00000800     Lab9Main.o (.rodata.IdleL_Template)
+                  0000e5b0    00000800     Lab9Main.o (.rodata.Idle_Template)
+                  0000edb0    00000800     Lab9Main.o (.rodata.Punch_Template)
+                  0000f5b0    00000800     Lab9Main.o (.rodata.SpecialKick_Template)
+                  0000fdb0    00000800     Lab9Main.o (.rodata.Valvano_HandsUp)
+                  000105b0    00000800     Lab9Main.o (.rodata.Valvano_Idle)
+                  00010db0    00000800     Lab9Main.o (.rodata.Valvano_IdleL)
+                  000115b0    00000800     Lab9Main.o (.rodata.Valvano_Kick)
+                  00011db0    00000800     Lab9Main.o (.rodata.Valvano_Punch)
+                  000125b0    00000800     Lab9Main.o (.rodata.Valvano_Walk1)
+                  00012db0    00000800     Lab9Main.o (.rodata.Valvano_Walk1L)
+                  000135b0    00000800     Lab9Main.o (.rodata.Valvano_Walk2)
+                  00013db0    00000800     Lab9Main.o (.rodata.Valvano_Walk2L)
+                  000145b0    00000800     Lab9Main.o (.rodata.Valvano_Walk3)
+                  00014db0    00000800     Lab9Main.o (.rodata.Valvano_Walk3L)
+                  000155b0    00000800     Lab9Main.o (.rodata.Yerraballi_HandsUp)
+                  00015db0    00000800     Lab9Main.o (.rodata.Yerraballi_Idle)
+                  000165b0    00000800     Lab9Main.o (.rodata.Yerraballi_IdleL)
+                  00016db0    00000800     Lab9Main.o (.rodata.Yerraballi_Kick)
+                  000175b0    00000800     Lab9Main.o (.rodata.Yerraballi_Punch)
+                  00017db0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk1)
+                  000185b0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk1L)
+                  00018db0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk2)
+                  000195b0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk2L)
+                  00019db0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk3)
+                  0001a5b0    00000800     Lab9Main.o (.rodata.Yerraballi_Walk3L)
+                  0001adb0    000004fb     ST7735.o (.rodata.Font)
+                  0001b2ab    0000003b     ST7735.o (.rodata.Rcmd1)
+                  0001b2e6    0000002b     ST7735.o (.rodata.Rcmd3)
+                  0001b311    00000016     ST7735.o (.rodata.str1.2132471336006292093.1)
+                  0001b327    00000015     Lab9Main.o (.rodata.str1.11345711001790020619.1)
+                  0001b33c    00000014     Lab9Main.o (.rodata.str1.1264071292318471298.1)
+                  0001b350    00000010     Lab9Main.o (.rodata.str1.15559147168417893312.1)
+                  0001b360    0000000d     ST7735.o (.rodata.Rcmd2green)
+                  0001b36d    0000000d     ST7735.o (.rodata.Rcmd2red)
+                  0001b37a    0000000b     Lab9Main.o (.rodata.Lose_Spanish)
+                  0001b385    0000000b     Lab9Main.o (.rodata.str1.17612660480073915159.1)
+                  0001b390    00000009     Lab9Main.o (.rodata.Lose_English)
+                  0001b399    00000009     Lab9Main.o (.rodata.Win_Spanish)
+                  0001b3a2    00000008     Lab9Main.o (.rodata.Goodbye_English)
+                  0001b3aa    00000008     Lab9Main.o (.rodata.Language_English)
+                  0001b3b2    00000008     Lab9Main.o (.rodata.Language_Spanish)
+                  0001b3ba    00000008     Lab9Main.o (.rodata.Win_English)
+                  0001b3c2    00000008     Lab9Main.o (.rodata.str1.11818004548092502666.1)
+                  0001b3ca    00000008     ST7735.o (.rodata.str1.14694424544768695619.1)
+                  0001b3d2    00000007     Lab9Main.o (.rodata.Hello_Spanish)
+                  0001b3d9    00000007     ST7735.o (.rodata.str1.1448485181700679404.1)
+                  0001b3e0    00000007     Lab9Main.o (.rodata.str1.15327679786664799400.1)
+                  0001b3e7    00000006     Lab9Main.o (.rodata.Goodbye_Spanish)
+                  0001b3ed    00000006     Lab9Main.o (.rodata.Hello_English)
+                  0001b3f3    00000005     Lab9Main.o (.rodata.str1.1552820457024920173.1)
+                  0001b3f8    00000004     Lab9Main.o (.rodata.str1.15173397269044068037.1)
+                  0001b3fc    00000003     Lab9Main.o (.rodata.str1.10912311428539069828.1)
+                  0001b3ff    00000002     ST7735.o (.rodata.str1.4408429423603725162.1)
+                  0001b401    00000007     --HOLE-- [fill = 0]
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.binit     0    00000000    00000000     
+
+.data      0    20200000    0000043d     UNINITIALIZED
+                  20200000    000000f0     libc.a : defs.c.obj (.data._ftable)
+                  202000f0    000000d0     Lab9Main.o (.data.enemyList)
+                  202001c0    00000078     libsysbm.a : host_device.c.obj (.data._device)
+                  20200238    00000050     Lab9Main.o (.data.All)
+                  20200288    00000050     Lab9Main.o (.data.ChinFrames)
+                  202002d8    00000050     Lab9Main.o (.data.ValvanoFrames)
+                  20200328    00000050     Lab9Main.o (.data.YerraballiFrames)
+                  20200378    00000050     libsysbm.a : host_device.c.obj (.data._stream)
+                  202003c8    00000028     Lab9Main.o (.data.Phrases)
+                  202003f0    0000000c     Lab9Main.o (.data.EnemyFrames)
+                  202003fc    00000008     libc.a : exit.c.obj (.data..L_MergedGlobals)
+                  20200404    00000004     Clock.o (.data.BusFreq)
+                  20200408    00000004     Lab9Main.o (.data.M)
+                  2020040c    00000004     ST7735.o (.data.StX)
+                  20200410    00000004     ST7735.o (.data.StY)
+                  20200414    00000004     libc.a : defs.c.obj (.data.__TI_ft_end)
+                  20200418    00000004            : _lock.c.obj (.data._lock)
+                  2020041c    00000004            : _lock.c.obj (.data._unlock)
+                  20200420    00000004     Lab9Main.o (.data.animFrame)
+                  20200424    00000004     Lab9Main.o (.data.animTimer)
+                  20200428    00000004     Lab9Main.o (.data.enemyMoveFlag)
+                  2020042c    00000002     ST7735.o (.data.StTextColor)
+                  2020042e    00000002     ST7735.o (.data._height)
+                  20200430    00000002     ST7735.o (.data._width)
+                  20200432    00000001     Lab9Main.o (.data.animType)
+                  20200433    00000001     Lab9Main.o (.data.animating)
+                  20200434    00000001     libsysbm.a : add_device.c.obj (.data.add_device.device_init)
+                  20200435    00000001     Lab9Main.o (.data.currentEnemy)
+                  20200436    00000001     Lab9Main.o (.data.enemyCoolDown)
+                  20200437    00000001     Lab9Main.o (.data.gameOver)
+                  20200438    00000001     libc.a : memory.c.obj (.data.memory_is_initialized)
+                  20200439    00000001     Lab9Main.o (.data.myLanguage)
+                  2020043a    00000001     Lab9Main.o (.data.winGame)
+                  2020043b    00000001     --HOLE--
+                  2020043c    00000001     libsysbm.a : open.c.obj (.data.open.stream_init)
+
+.bss       0    20200440    000002a7     UNINITIALIZED
+                  20200440    00000120     libsysbm.a : trgmsg.c.obj (.bss:_CIOBUF_)
+                  20200560    000000a0     libc.a : defs.c.obj (.bss.__TI_tmpnams)
+                  20200600    0000002c     (.common:player)
+                  2020062c    00000010     (.common:enemyAnimFrame)
+                  2020063c    00000010     (.common:enemyAnimTimer)
+                  2020064c    00000010     (.common:enemyOldX)
+                  2020065c    00000010     (.common:enemyOldY)
+                  2020066c    0000000c     (.common:Message)
+                  20200678    00000008     libsysbm.a : hostopen.c.obj (.bss.parmbuf)
+                  20200680    00000004     libc.a : memory.c.obj (.bss.sys_free)
+                  20200684    00000004     (.common:ConvertedDataX)
+                  20200688    00000004     (.common:ConvertedDataY)
+                  2020068c    00000004     (.common:Flag)
+                  20200690    00000004     (.common:Messageindex)
+                  20200694    00000004     (.common:PlayerMoveFlag)
+                  20200698    00000004     (.common:SoundPt)
+                  2020069c    00000004     (.common:TExaSLogic)
+                  202006a0    00000004     (.common:TExaSadc)
+                  202006a4    00000004     (.common:Time)
+                  202006a8    00000004     (.common:buttonPress)
+                  202006ac    00000004     (.common:enemyAnimType)
+                  202006b0    00000004     (.common:enemyAnimating)
+                  202006b4    00000004     (.common:lastPress)
+                  202006b8    00000004     (.common:lastX)
+                  202006bc    00000004     (.common:lastY)
+                  202006c0    00000004     (.common:numPunches)
+                  202006c4    00000004     (.common:playerOldX)
+                  202006c8    00000004     (.common:playerOldY)
+                  202006cc    00000004     (.common:playerPunchFlag)
+                  202006d0    00000004     (.common:score)
+                  202006d4    00000004     (.common:soundcount)
+                  202006d8    00000004     (.common:specialPunchFlag)
+                  202006dc    00000004     (.common:xData)
+                  202006e0    00000004     (.common:yData)
+                  202006e4    00000001     ST7735.o (.bss.ColStart)
+                  202006e5    00000001     ST7735.o (.bss.RowStart)
+                  202006e6    00000001     ST7735.o (.bss.TabColor)
+
+.sysmem    0    202006e8    00000200     UNINITIALIZED
+                  202006e8    00000010     libc.a : memory.c.obj (.sysmem)
+                  202006f8    000001f0     --HOLE--
+
+.stack     0    20207e00    00000200     UNINITIALIZED
+                  20207e00    00000004     libc.a : boot_cortex_m.c.obj (.stack)
+                  20207e04    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20200000    00000000     UNINITIALIZED
+
+__llvm_prf_bits 
+*          0    20200000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       Lab9Main.o                     4402    92335     787    
+       Sound.o                        244     17648     8      
+       ST7735.o                       3232    1442      33     
+       Clock.o                        516     0         4      
+       SPI.o                          440     0         0      
+       ADC1.o                         376     0         0      
+       LaunchPad.o                    196     0         0      
+       Timer.o                        148     0         0      
+       DAC5.o                         88      0         0      
+       LED.o                          84      0         0      
+       TExaS.o                        64      0         8      
+       Switch.o                       68      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         9858    111425    840    
+                                                               
+    .\ticlang\
+       startup_mspm0g3507_ticlang.o   60      192       0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         60      192       0      
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libc.a
+       memory.c.obj                   702     0         5      
+       fopen.c.obj                    556     0         0      
+       defs.c.obj                     0       0         404    
+       setvbuf.c.obj                  224     0         0      
+       getdevice.c.obj                160     0         0      
+       strcmp-armv6m.S.obj            136     0         0      
+       copy_decompress_lzss.c.obj     124     0         0      
+       fclose.c.obj                   124     0         0      
+       fflush.c.obj                   82      0         0      
+       exit.c.obj                     58      0         8      
+       autoinit.c.obj                 60      0         0      
+       boot_cortex_m.c.obj            40      0         0      
+       copy_zero_init.c.obj           22      0         0      
+       copy_decompress_none.c.obj     18      0         0      
+       memcpy16.S.obj                 18      0         0      
+       memset16.S.obj                 14      0         0      
+       _lock.c.obj                    2       0         8      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         2344    0         425    
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/c/libsysbm.a
+       trgmsg.c.obj                   104     0         288    
+       add_device.c.obj               236     0         1      
+       host_device.c.obj              0       0         200    
+       open.c.obj                     160     0         1      
+       hostrename.c.obj               136     0         0      
+       hostlseek.c.obj                108     0         0      
+       hostopen.c.obj                 96      0         8      
+       hostread.c.obj                 88      0         0      
+       hostwrite.c.obj                88      0         0      
+       close.c.obj                    80      0         0      
+       hostclose.c.obj                72      0         0      
+       hostunlink.c.obj               72      0         0      
+       unlink.c.obj                   44      0         0      
+       write.c.obj                    40      0         0      
+       remove.c.obj                   8       0         0      
+       hostexit.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1336    0         498    
+                                                               
+    C:\ti\ccs2040\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS\lib\armv6m-ti-none-eabi/libclang_rt.builtins.a
+       aeabi_uidivmod.S.obj           64      0         0      
+       aeabi_memset.S.obj             12      0         0      
+       aeabi_memcpy.S.obj             8       0         0      
+       aeabi_div0.c.obj               2       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         86      0         0      
+                                                               
+       Heap:                          0       0         512    
+       Stack:                         0       0         512    
+       Linker Generated:              0       406       0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   13684   112023    2787   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 0001eb18 records: 2, size/record: 8, table size: 16
+	.data: load addr=0001e990, load size=00000172 bytes, run addr=20200000, run size=0000043d bytes, compression=lzss
+	.bss: load addr=0001eb10, load size=00000008 bytes, run addr=20200440, run size=000002a7 bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 0001eb04 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+0001e789  ADC0_IRQHandler               
+0001e075  ADC0in                        
+0001d925  ADC0init                      
+0001e789  ADC1_IRQHandler               
+0001e0b9  ADCin                         
+0001d99d  ADCinit                       
+0001e789  AES_IRQHandler                
+0001e2bd  ActivatePortA_B               
+20200238  All                           
+000045b0  Black                         
+20200404  BusFreq                       
+0001e982  C$$EXIT                       
+0001e495  C$$IO$$                       
+0001e789  CANFD0_IRQHandler             
+20200288  ChinFrames                    
+00004db0  Chin_HandsUp                  
+000055b0  Chin_Idle                     
+00005db0  Chin_IdleL                    
+000065b0  Chin_Kick                     
+00006db0  Chin_Punch                    
+000075b0  Chin_Walk1                    
+00007db0  Chin_Walk1L                   
+000085b0  Chin_Walk2                    
+00008db0  Chin_Walk2L                   
+000095b0  Chin_Walk3                    
+00009db0  Chin_Walk3L                   
+0001e8c1  Clock_Delay                   
+0001e365  Clock_Delay1ms                
+0001d615  Clock_Freq                    
+0001be39  Clock_Init80MHz               
+0001da85  Collision                     
+20200684  ConvertedDataX                
+20200688  ConvertedDataY                
+0001e789  DAC0_IRQHandler               
+0001e2f5  DAC5_Init                     
+0001e709  DAC5_Out                      
+0001e789  DMA_IRQHandler                
+0001e789  Default_Handler               
+0001e8d1  Delay                         
+0001d13d  Draw                          
+0001ccc9  DrawEnemy                     
+0001d505  DrawHealth                    
+0001df05  DrawStartScreen               
+202003f0  EnemyFrames                   
+0001c9a9  EnemyInit                     
+2020068c  Flag                          
+0000a5b0  Frame1WalkL_Template          
+0000adb0  Frame1Walk_Template           
+0000b5b0  Frame2WalkL_Template          
+0000bdb0  Frame2Walk_Template           
+0000c5b0  Frame3WalkL_Template          
+0000cdb0  Frame3Walk_Template           
+0001e789  GROUP0_IRQHandler             
+0001e789  GROUP1_IRQHandler             
+0001b3a2  Goodbye_English               
+0001b3e7  Goodbye_Spanish               
+0001df9d  HOSTclose                     
+0001e983  HOSTexit                      
+0001daf1  HOSTlseek                     
+0001dcfd  HOSTopen                      
+0001dd5d  HOSTread                      
+0001db5d  HOSTrename                    
+0001dfe5  HOSTunlink                    
+0001ddb5  HOSTwrite                     
+0000d5b0  HandsUp_Template              
+0001e7a5  HardFault_Handler             
+0001b3ed  Hello_English                 
+0001b3d2  Hello_Spanish                 
+0001e789  I2C0_IRQHandler               
+0001e789  I2C1_IRQHandler               
+0000ddb0  IdleL_Template                
+0000e5b0  Idle_Template                 
+0001e599  LED_Init                      
+0001e839  LED_Off                       
+0001e84d  LED_On                        
+0001b3aa  Language_English              
+0001b3b2  Language_Spanish              
+0001d7b1  LaunchPad_Init                
+0001b390  Lose_English                  
+0001b37a  Lose_Spanish                  
+20200408  M                             
+2020066c  Message                       
+20200690  Messageindex                  
+0001bfed  Move                          
+0001e789  NMI_Handler                   
+0001e94d  PLL_Init                      
+0001e789  PendSV_Handler                
+202003c8  Phrases                       
+000035b0  PlayerGrunt                   
+20200694  PlayerMoveFlag                
+000000c0  PlayerPunch                   
+0000edb0  Punch_Template                
+0001e789  RTC_IRQHandler                
+0001e7dd  Random                        
+0001e729  Random32                      
+0001e987  Reset_Handler                 
+0001e789  SPI0_IRQHandler               
+0001e789  SPI1_IRQHandler               
+0001cbd1  SPI_Init                      
+0001e02d  SPI_OutCommand                
+0001e32d  SPI_OutData                   
+0001e141  SPI_Reset                     
+0001b869  ST7735_DrawBitmap             
+0001c349  ST7735_DrawBitmapTransparent  
+0001c1a1  ST7735_DrawChar               
+0001da15  ST7735_DrawPixel              
+0001d6a9  ST7735_DrawString             
+0001c891  ST7735_FillRect               
+0001e5c5  ST7735_FillScreen             
+0001d33d  ST7735_InitPrintf             
+0001d3d9  ST7735_InitR                  
+0001d06d  ST7735_OutChar                
+0001e6bd  ST7735_OutString              
+0001d72d  ST7735_OutUDec                
+0001e399  ST7735_SetCursor              
+0001e957  ST7735_close                  
+0001e8ef  ST7735_lseek                  
+0001e7f5  ST7735_open                   
+0001e80b  ST7735_read                   
+0001e927  ST7735_rename                 
+0001e961  ST7735_unlink                 
+0001e3cd  ST7735_write                  
+0001e789  SVC_Handler                   
+20200698  SoundPt                       
+0001e861  Sound_Init                    
+0001e875  Sound_PlayerGrunt             
+0001e889  Sound_PlayerPunch             
+0001e61d  Sound_Start                   
+0000f5b0  SpecialKick_Template          
+0001dc35  SpriteInit                    
+2020042c  StTextColor                   
+2020040c  StX                           
+20200410  StY                           
+0001e749  Switch_In                     
+0001e6e5  Switch_Init                   
+0001e0fd  SysTick_Handler               
+0001df51  SysTick_IntArm                
+2020069c  TExaSLogic                    
+202006a0  TExaSadc                      
+0001e789  TIMA0_IRQHandler              
+0001e789  TIMA1_IRQHandler              
+0001e789  TIMG0_IRQHandler              
+0001ba79  TIMG12_IRQHandler             
+0001e789  TIMG6_IRQHandler              
+0001e181  TIMG7_IRQHandler              
+0001e789  TIMG8_IRQHandler              
+0001e89d  TI_memcpy_small               
+0001e919  TI_memset_small               
+202006a4  Time                          
+0001d471  TimerG12_IntArm               
+0001e789  UART0_IRQHandler              
+0001e789  UART1_IRQHandler              
+0001e789  UART2_IRQHandler              
+0001e789  UART3_IRQHandler              
+202002d8  ValvanoFrames                 
+0000fdb0  Valvano_HandsUp               
+000105b0  Valvano_Idle                  
+00010db0  Valvano_IdleL                 
+000115b0  Valvano_Kick                  
+00011db0  Valvano_Punch                 
+000125b0  Valvano_Walk1                 
+00012db0  Valvano_Walk1L                
+000135b0  Valvano_Walk2                 
+00013db0  Valvano_Walk2L                
+000145b0  Valvano_Walk3                 
+00014db0  Valvano_Walk3L                
+0001e1c1  WaitForLanguageChoice         
+0001b3ba  Win_English                   
+0001b399  Win_Spanish                   
+20200328  YerraballiFrames              
+000155b0  Yerraballi_HandsUp            
+00015db0  Yerraballi_Idle               
+000165b0  Yerraballi_IdleL              
+00016db0  Yerraballi_Kick               
+000175b0  Yerraballi_Punch              
+00017db0  Yerraballi_Walk1              
+000185b0  Yerraballi_Walk1L             
+00018db0  Yerraballi_Walk2              
+000195b0  Yerraballi_Walk2L             
+00019db0  Yerraballi_Walk3              
+0001a5b0  Yerraballi_Walk3L             
+20200440  _CIOBUF_                      
+20200440  __CIOBUF_                     
+20208000  __STACK_END                   
+00000200  __STACK_SIZE                  
+00000200  __SYSMEM_SIZE                 
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+0001eb18  __TI_CINIT_Base               
+0001eb28  __TI_CINIT_Limit              
+0001eb28  __TI_CINIT_Warm               
+0001eb04  __TI_Handler_Table_Base       
+0001eb10  __TI_Handler_Table_Limit      
+0001e281  __TI_auto_init_nobinit_nopinit
+0001e401  __TI_cleanup                  
+202003fc  __TI_cleanup_ptr              
+0001d82d  __TI_closefile                
+0001d8a9  __TI_decompress_lzss          
+0001e8af  __TI_decompress_none          
+0001de61  __TI_doflush                  
+20200400  __TI_dtors_ptr                
+20200414  __TI_ft_end                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+0001e435  __TI_readmsg                  
+00000000  __TI_static_base__            
+20200560  __TI_tmpnams                  
+0001e469  __TI_writemsg                 
+0001e821  __TI_zero_init_nomemset       
+0001d29b  __aeabi_idiv0                 
+0001e935  __aeabi_memclr                
+0001e935  __aeabi_memclr4               
+0001e935  __aeabi_memclr8               
+0001e96d  __aeabi_memcpy                
+0001e96d  __aeabi_memcpy4               
+0001e96d  __aeabi_memcpy8               
+0001e201  __aeabi_uidiv                 
+0001e201  __aeabi_uidivmod              
+ffffffff  __binit__                     
+UNDEFED   __mpu_init                    
+20207e00  __stack                       
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+0001e695  _c_int00_noargs               
+202001c0  _device                       
+20200000  _ftable                       
+20200418  _lock                         
+0001deb3  _nop                          
+20200378  _stream                       
+202006e8  _sys_memory                   
+UNDEFED   _system_post_cinit            
+0001e98b  _system_pre_init              
+2020041c  _unlock                       
+0001e97d  abort                         
+0001cdb9  add_device                    
+0001cabd  aligned_alloc                 
+20200420  animFrame                     
+20200424  animTimer                     
+20200432  animType                      
+20200433  animating                     
+ffffffff  binit                         
+202006a8  buttonPress                   
+0001deb5  close                         
+20200435  currentEnemy                  
+2020062c  enemyAnimFrame                
+2020063c  enemyAnimTimer                
+202006ac  enemyAnimType                 
+202006b0  enemyAnimating                
+20200436  enemyCoolDown                 
+202000f0  enemyList                     
+0001b411  enemyMove                     
+20200428  enemyMoveFlag                 
+2020064c  enemyOldX                     
+2020065c  enemyOldY                     
+0001e49d  exit                          
+0001de0d  fillmessage                   
+0001e4d1  finddevice                    
+0001e569  fopen                         
+0001cea5  free                          
+0001e505  freopen                       
+20200437  gameOver                      
+0001dbc9  getdevice                     
+00000000  interruptVectors              
+202006b4  lastPress                     
+202006b8  lastX                         
+202006bc  lastY                         
+0001c4bd  main                          
+0001e941  malloc                        
+0001cabd  memalign                      
+20200439  myLanguage                    
+202006c0  numPunches                    
+0001d29d  open                          
+0001bc79  overlap                       
+20200678  parmbuf                       
+20200600  player                        
+202006c4  playerOldX                    
+202006c8  playerOldY                    
+0001c76d  playerPunch                   
+202006cc  playerPunchFlag               
+0001e975  remove                        
+202006d0  score                         
+0001cf8d  setvbuf                       
+202006d4  soundcount                    
+202006d8  specialPunchFlag              
+0001d621  strcmp                        
+0001e5f1  unlink                        
+2020043a  winGame                       
+0001e66d  write                         
+202006dc  xData                         
+202006e0  yData                         
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_ATRegion0_region_sz      
+00000000  __TI_ATRegion0_src_addr       
+00000000  __TI_ATRegion0_trg_addr       
+00000000  __TI_ATRegion1_region_sz      
+00000000  __TI_ATRegion1_src_addr       
+00000000  __TI_ATRegion1_trg_addr       
+00000000  __TI_ATRegion2_region_sz      
+00000000  __TI_ATRegion2_src_addr       
+00000000  __TI_ATRegion2_trg_addr       
+00000000  __TI_static_base__            
+00000000  interruptVectors              
+000000c0  PlayerPunch                   
+00000200  __STACK_SIZE                  
+00000200  __SYSMEM_SIZE                 
+000035b0  PlayerGrunt                   
+000045b0  Black                         
+00004db0  Chin_HandsUp                  
+000055b0  Chin_Idle                     
+00005db0  Chin_IdleL                    
+000065b0  Chin_Kick                     
+00006db0  Chin_Punch                    
+000075b0  Chin_Walk1                    
+00007db0  Chin_Walk1L                   
+000085b0  Chin_Walk2                    
+00008db0  Chin_Walk2L                   
+000095b0  Chin_Walk3                    
+00009db0  Chin_Walk3L                   
+0000a5b0  Frame1WalkL_Template          
+0000adb0  Frame1Walk_Template           
+0000b5b0  Frame2WalkL_Template          
+0000bdb0  Frame2Walk_Template           
+0000c5b0  Frame3WalkL_Template          
+0000cdb0  Frame3Walk_Template           
+0000d5b0  HandsUp_Template              
+0000ddb0  IdleL_Template                
+0000e5b0  Idle_Template                 
+0000edb0  Punch_Template                
+0000f5b0  SpecialKick_Template          
+0000fdb0  Valvano_HandsUp               
+000105b0  Valvano_Idle                  
+00010db0  Valvano_IdleL                 
+000115b0  Valvano_Kick                  
+00011db0  Valvano_Punch                 
+000125b0  Valvano_Walk1                 
+00012db0  Valvano_Walk1L                
+000135b0  Valvano_Walk2                 
+00013db0  Valvano_Walk2L                
+000145b0  Valvano_Walk3                 
+00014db0  Valvano_Walk3L                
+000155b0  Yerraballi_HandsUp            
+00015db0  Yerraballi_Idle               
+000165b0  Yerraballi_IdleL              
+00016db0  Yerraballi_Kick               
+000175b0  Yerraballi_Punch              
+00017db0  Yerraballi_Walk1              
+000185b0  Yerraballi_Walk1L             
+00018db0  Yerraballi_Walk2              
+000195b0  Yerraballi_Walk2L             
+00019db0  Yerraballi_Walk3              
+0001a5b0  Yerraballi_Walk3L             
+0001b37a  Lose_Spanish                  
+0001b390  Lose_English                  
+0001b399  Win_Spanish                   
+0001b3a2  Goodbye_English               
+0001b3aa  Language_English              
+0001b3b2  Language_Spanish              
+0001b3ba  Win_English                   
+0001b3d2  Hello_Spanish                 
+0001b3e7  Goodbye_Spanish               
+0001b3ed  Hello_English                 
+0001b411  enemyMove                     
+0001b869  ST7735_DrawBitmap             
+0001ba79  TIMG12_IRQHandler             
+0001bc79  overlap                       
+0001be39  Clock_Init80MHz               
+0001bfed  Move                          
+0001c1a1  ST7735_DrawChar               
+0001c349  ST7735_DrawBitmapTransparent  
+0001c4bd  main                          
+0001c76d  playerPunch                   
+0001c891  ST7735_FillRect               
+0001c9a9  EnemyInit                     
+0001cabd  aligned_alloc                 
+0001cabd  memalign                      
+0001cbd1  SPI_Init                      
+0001ccc9  DrawEnemy                     
+0001cdb9  add_device                    
+0001cea5  free                          
+0001cf8d  setvbuf                       
+0001d06d  ST7735_OutChar                
+0001d13d  Draw                          
+0001d29b  __aeabi_idiv0                 
+0001d29d  open                          
+0001d33d  ST7735_InitPrintf             
+0001d3d9  ST7735_InitR                  
+0001d471  TimerG12_IntArm               
+0001d505  DrawHealth                    
+0001d615  Clock_Freq                    
+0001d621  strcmp                        
+0001d6a9  ST7735_DrawString             
+0001d72d  ST7735_OutUDec                
+0001d7b1  LaunchPad_Init                
+0001d82d  __TI_closefile                
+0001d8a9  __TI_decompress_lzss          
+0001d925  ADC0init                      
+0001d99d  ADCinit                       
+0001da15  ST7735_DrawPixel              
+0001da85  Collision                     
+0001daf1  HOSTlseek                     
+0001db5d  HOSTrename                    
+0001dbc9  getdevice                     
+0001dc35  SpriteInit                    
+0001dcfd  HOSTopen                      
+0001dd5d  HOSTread                      
+0001ddb5  HOSTwrite                     
+0001de0d  fillmessage                   
+0001de61  __TI_doflush                  
+0001deb3  _nop                          
+0001deb5  close                         
+0001df05  DrawStartScreen               
+0001df51  SysTick_IntArm                
+0001df9d  HOSTclose                     
+0001dfe5  HOSTunlink                    
+0001e02d  SPI_OutCommand                
+0001e075  ADC0in                        
+0001e0b9  ADCin                         
+0001e0fd  SysTick_Handler               
+0001e141  SPI_Reset                     
+0001e181  TIMG7_IRQHandler              
+0001e1c1  WaitForLanguageChoice         
+0001e201  __aeabi_uidiv                 
+0001e201  __aeabi_uidivmod              
+0001e281  __TI_auto_init_nobinit_nopinit
+0001e2bd  ActivatePortA_B               
+0001e2f5  DAC5_Init                     
+0001e32d  SPI_OutData                   
+0001e365  Clock_Delay1ms                
+0001e399  ST7735_SetCursor              
+0001e3cd  ST7735_write                  
+0001e401  __TI_cleanup                  
+0001e435  __TI_readmsg                  
+0001e469  __TI_writemsg                 
+0001e495  C$$IO$$                       
+0001e49d  exit                          
+0001e4d1  finddevice                    
+0001e505  freopen                       
+0001e569  fopen                         
+0001e599  LED_Init                      
+0001e5c5  ST7735_FillScreen             
+0001e5f1  unlink                        
+0001e61d  Sound_Start                   
+0001e66d  write                         
+0001e695  _c_int00_noargs               
+0001e6bd  ST7735_OutString              
+0001e6e5  Switch_Init                   
+0001e709  DAC5_Out                      
+0001e729  Random32                      
+0001e749  Switch_In                     
+0001e789  ADC0_IRQHandler               
+0001e789  ADC1_IRQHandler               
+0001e789  AES_IRQHandler                
+0001e789  CANFD0_IRQHandler             
+0001e789  DAC0_IRQHandler               
+0001e789  DMA_IRQHandler                
+0001e789  Default_Handler               
+0001e789  GROUP0_IRQHandler             
+0001e789  GROUP1_IRQHandler             
+0001e789  I2C0_IRQHandler               
+0001e789  I2C1_IRQHandler               
+0001e789  NMI_Handler                   
+0001e789  PendSV_Handler                
+0001e789  RTC_IRQHandler                
+0001e789  SPI0_IRQHandler               
+0001e789  SPI1_IRQHandler               
+0001e789  SVC_Handler                   
+0001e789  TIMA0_IRQHandler              
+0001e789  TIMA1_IRQHandler              
+0001e789  TIMG0_IRQHandler              
+0001e789  TIMG6_IRQHandler              
+0001e789  TIMG8_IRQHandler              
+0001e789  UART0_IRQHandler              
+0001e789  UART1_IRQHandler              
+0001e789  UART2_IRQHandler              
+0001e789  UART3_IRQHandler              
+0001e7a5  HardFault_Handler             
+0001e7dd  Random                        
+0001e7f5  ST7735_open                   
+0001e80b  ST7735_read                   
+0001e821  __TI_zero_init_nomemset       
+0001e839  LED_Off                       
+0001e84d  LED_On                        
+0001e861  Sound_Init                    
+0001e875  Sound_PlayerGrunt             
+0001e889  Sound_PlayerPunch             
+0001e89d  TI_memcpy_small               
+0001e8af  __TI_decompress_none          
+0001e8c1  Clock_Delay                   
+0001e8d1  Delay                         
+0001e8ef  ST7735_lseek                  
+0001e919  TI_memset_small               
+0001e927  ST7735_rename                 
+0001e935  __aeabi_memclr                
+0001e935  __aeabi_memclr4               
+0001e935  __aeabi_memclr8               
+0001e941  malloc                        
+0001e94d  PLL_Init                      
+0001e957  ST7735_close                  
+0001e961  ST7735_unlink                 
+0001e96d  __aeabi_memcpy                
+0001e96d  __aeabi_memcpy4               
+0001e96d  __aeabi_memcpy8               
+0001e975  remove                        
+0001e97d  abort                         
+0001e982  C$$EXIT                       
+0001e983  HOSTexit                      
+0001e987  Reset_Handler                 
+0001e98b  _system_pre_init              
+0001eb04  __TI_Handler_Table_Base       
+0001eb10  __TI_Handler_Table_Limit      
+0001eb18  __TI_CINIT_Base               
+0001eb28  __TI_CINIT_Limit              
+0001eb28  __TI_CINIT_Warm               
+20200000  __start___llvm_prf_bits       
+20200000  __start___llvm_prf_cnts       
+20200000  __stop___llvm_prf_bits        
+20200000  __stop___llvm_prf_cnts        
+20200000  _ftable                       
+202000f0  enemyList                     
+202001c0  _device                       
+20200238  All                           
+20200288  ChinFrames                    
+202002d8  ValvanoFrames                 
+20200328  YerraballiFrames              
+20200378  _stream                       
+202003c8  Phrases                       
+202003f0  EnemyFrames                   
+202003fc  __TI_cleanup_ptr              
+20200400  __TI_dtors_ptr                
+20200404  BusFreq                       
+20200408  M                             
+2020040c  StX                           
+20200410  StY                           
+20200414  __TI_ft_end                   
+20200418  _lock                         
+2020041c  _unlock                       
+20200420  animFrame                     
+20200424  animTimer                     
+20200428  enemyMoveFlag                 
+2020042c  StTextColor                   
+20200432  animType                      
+20200433  animating                     
+20200435  currentEnemy                  
+20200436  enemyCoolDown                 
+20200437  gameOver                      
+20200439  myLanguage                    
+2020043a  winGame                       
+20200440  _CIOBUF_                      
+20200440  __CIOBUF_                     
+20200560  __TI_tmpnams                  
+20200600  player                        
+2020062c  enemyAnimFrame                
+2020063c  enemyAnimTimer                
+2020064c  enemyOldX                     
+2020065c  enemyOldY                     
+2020066c  Message                       
+20200678  parmbuf                       
+20200684  ConvertedDataX                
+20200688  ConvertedDataY                
+2020068c  Flag                          
+20200690  Messageindex                  
+20200694  PlayerMoveFlag                
+20200698  SoundPt                       
+2020069c  TExaSLogic                    
+202006a0  TExaSadc                      
+202006a4  Time                          
+202006a8  buttonPress                   
+202006ac  enemyAnimType                 
+202006b0  enemyAnimating                
+202006b4  lastPress                     
+202006b8  lastX                         
+202006bc  lastY                         
+202006c0  numPunches                    
+202006c4  playerOldX                    
+202006c8  playerOldY                    
+202006cc  playerPunchFlag               
+202006d0  score                         
+202006d4  soundcount                    
+202006d8  specialPunchFlag              
+202006dc  xData                         
+202006e0  yData                         
+202006e8  _sys_memory                   
+20207e00  __stack                       
+20208000  __STACK_END                   
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[300 symbols]

@@ -6,13 +6,13 @@ A 2D fighting game for the TI MSPM0G3507 LaunchPad, written in C for ECE319K Lab
 
 You need [Code Composer Studio](https://www.ti.com/tool/CCSTUDIO) and the TI MSPM0 SDK. The project was last built with SDK 2.09 and the TI Arm Clang 4.0 compiler.
 
-1. Clone the repository. Keep `ECE319K_Lab9/` (the game) and `inc/` (the course drivers) side by side.
+1. Clone the repository. Keep `Gamefiles/` (the game) and `inc/` (the course drivers) side by side.
 
 ```bash
 git clone https://github.com/andrewnsiah1/Nyquist-Knockout.git
 ```
 
-2. In Code Composer Studio, import `ECE319K_Lab9` as an existing CCS project.
+2. In Code Composer Studio, import `Gamefiles` as an existing CCS project. It appears under the project name `ECE319K_Lab9`.
 3. Run **Clean**, then **Build**.
 4. Wire the hardware as shown below.
 5. Connect the LaunchPad by USB and start **Debug** to flash it, then run the program.
@@ -52,7 +52,7 @@ You fight the opponents in order. Beat all three to win. You lose if your health
 
 ## Project layout
 
-| Path (in `ECE319K_Lab9/`) | Purpose |
+| Path (in `Gamefiles/`) | Purpose |
 |---|---|
 | `Lab9Main.c` | Game loop, movement, combat and screens |
 | `Switch.c`, `LED.c` | Button and LED drivers |
@@ -67,7 +67,7 @@ The `inc/` folder supplies the LCD, SPI, ADC, DAC, clock and timer drivers.
 
 ## Troubleshooting
 
-- **Missing files in `inc/`:** check that `inc` is beside `ECE319K_Lab9`, not inside it or in a second nested `inc` folder.
+- **Missing files in `inc/`:** check that `inc` is beside `Gamefiles`, not inside it or in a second nested `inc` folder.
 - **SDK not found:** install the MSPM0 SDK and select it in the project properties.
 - **Undefined `Sound_Shoot`:** add `void Sound_Shoot(void){}` to `Sound.c`.
 

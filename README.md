@@ -4,19 +4,12 @@ A 2D fighting game for the TI MSPM0G3507 LaunchPad, written in C for ECE319K Lab
 
 ## Setup
 
-You need two files:
+You need [Code Composer Studio](https://www.ti.com/tool/CCSTUDIO) and the TI MSPM0 SDK. The project was last built with SDK 2.09 and the TI Arm Clang 4.0 compiler.
 
-- `Nyquist_Knockout.zip`, the game project (unzips to `ECE319K_Lab9/`)
-- `inc.zip`, the course drivers (unzips to `inc/`)
+1. Clone the repository. Keep `ECE319K_Lab9/` (the game) and `inc/` (the course drivers) side by side.
 
-You also need [Code Composer Studio](https://www.ti.com/tool/CCSTUDIO) and the TI MSPM0 SDK. The project was last built with SDK 2.09 and the TI Arm Clang 4.0 compiler.
-
-1. Unzip both files into the same folder. The two folders must sit side by side and keep these names:
-
-```
-NyquistKnockout/
-├── ECE319K_Lab9/
-└── inc/
+```bash
+git clone https://github.com/andrewnsiah1/Nyquist-Knockout.git
 ```
 
 2. In Code Composer Studio, import `ECE319K_Lab9` as an existing CCS project.
